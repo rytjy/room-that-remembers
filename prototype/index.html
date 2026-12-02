@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会记住你的房间 · The Room That Remembers You</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="film">
+  <div id="scene" class="morning">
+    <div class="layer wall"></div>
+
+    <div class="layer window">
+      <div class="sky"></div>
+      <div class="frame"></div>
+      <div class="mullion v"></div>
+      <div class="mullion h"></div>
+      <div class="sill"></div>
+    </div>
+
+    <div class="lightbeam b1"></div>
+    <div class="lightbeam b2"></div>
+
+    <div class="layer floor"></div>
+    <div class="layer lightpool"></div>
+
+    <div class="layer desk">
+      <div class="desk-top"></div>
+      <div class="desk-leg l"></div>
+      <div class="desk-leg r"></div>
+      <div class="cup"></div>
+    </div>
+
+    <div class="layer chair">
+      <div class="chair-back"></div>
+      <div class="chair-seat"></div>
+      <div class="chair-leg l"></div>
+      <div class="chair-leg r"></div>
+    </div>
+
+    <div class="layer door">
+      <div class="door-panel"></div>
+      <div class="handle"></div>
+    </div>
+
+    <div class="layer curtain c1"></div>
+    <div class="layer curtain c2"></div>
+    <div class="dust" id="dust"></div>
+
+    <div class="anchor" id="a1" data-color="amber">
+      <div class="halo"></div><div class="ring"></div><div class="core"></div>
+      <div class="ghost"></div>
+    </div>
+    <div class="anchor" id="a2" data-color="blue">
+      <div class="halo"></div><div class="ring"></div><div class="core"></div>
+      <div class="ghost"></div>
+    </div>
+    <div class="anchor" id="a3" data-color="green">
+      <div class="halo"></div><div class="ring"></div><div class="core"></div>
+      <div class="ghost"></div>
+    </div>
+
+    <svg id="paths" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+      <path id="p1" d="M 470 620 C 720 660, 980 620, 1190 590" />
+      <path id="p2" d="M 1190 590 C 1390 600, 1570 570, 1710 545" />
+    </svg>
+
+    <div id="grain"></div>
+    <div id="vignette"></div>
+
+    <div id="hud">
+      <div id="crosshair"></div>
+      <div id="caption"><span class="zh"></span><span class="en"></span></div>
+      <div id="titlecard">
+        <div class="kicker">PICO Space Program 2026</div>
+        <h1>会记住你的房间</h1>
+        <p>The Room That Remembers You</p>
+        <span class="credit">Rytjy · Spatial memory layer for PICO Space Pro</span>
+      </div>
+      <div id="hint">移动鼠标看向房间 · 点击锚点钉住 · 按空格回放</div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
