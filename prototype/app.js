@@ -152,6 +152,7 @@
     scene.classList.add('ready');
 
     if (auto) {
+      scene.classList.add('cinema'); // auto/录屏模式：隐藏交互提示与准星
       startAutoDrift();
       var t = [
         [0, function () { setCaption('你的房间，记得你。', 'YOUR ROOM REMEMBERS YOU', 5); }],
