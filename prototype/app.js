@@ -16,9 +16,11 @@
     p1: document.getElementById('p1'),
     p2: document.getElementById('p2')
   };
+  var her = document.getElementById('her');
   var auto = new URLSearchParams(window.location.search).has('auto');
   var captionTimer = null;
   var replayTimers = {};
+  var spaceIdx = 0;
 
   function setVars(x, y) {
     scene.style.setProperty('--mx', String(x));
@@ -83,7 +85,6 @@
   }
 
   function startInteractive() {
-    scene.classList.add('cinema');
     document.getElementById('hint').textContent = '点击窗台 / 桌面 / 门边钉住记忆 · 再点一次回放 · 按空格循环';
   }
 
@@ -139,7 +140,12 @@
     var order = ['a1', 'a2', 'a3'];
     var next = null;
     for (var i = 0; i < order.length; i++) {
-      if (anchors[order[i]].classList.contains('placed')) { next = order[i]; break; }
+      var idx = (spaceIdx + i) % order.length;
+      if (anchors[order[idx]].classList.contains('placed')) {
+        next = order[idx];
+        spaceIdx = (idx + 1) % order.length;
+        break;
+      }
     }
     if (next) {
       replay(next);
@@ -157,13 +163,14 @@
       var t = [
         [0, function () { setCaption('你的房间，记得你。', 'YOUR ROOM REMEMBERS YOU', 5); }],
         [7500, function () { setCaption('看一眼 · 捏一下', 'LOOK · PINCH', 4); }],
-        [10500, function () { place('a1'); }],
+        [10500, function () { place('a1'); setCaption('第一次在这里醒来', 'THE FIRST MORNING HERE', 4.5); }],
         [17500, function () { setCaption('每段记忆，留在它发生的地方。', 'A MEMORY STAYS WHERE IT HAPPENED', 5); }],
-        [22500, function () { place('a2'); }],
-        [31500, function () { place('a3'); }],
+        [22500, function () { place('a2'); setCaption('决定退出的那晚', 'THE NIGHT I DECIDED TO QUIT', 4.5); }],
+        [31500, function () { place('a3'); setCaption('她离开的那天', 'THE DAY SHE LEFT', 4.5); }],
         [37500, function () { clearCaption(); }],
-        [42000, function () { scene.classList.add('evening'); setCaption('回来的时候', 'WHEN YOU COME BACK', 5); }],
+        [42000, function () { scene.classList.add('evening'); her.classList.add('show'); setCaption('回来的时候', 'WHEN YOU COME BACK', 5); }],
         [49500, function () { setCaption('摊开手掌', 'OPEN YOUR PALM', 4); replay('a1'); paths.p1.classList.add('on'); }],
+        [50000, function () { her.classList.remove('show'); }],
         [62500, function () { replay('a2'); paths.p2.classList.add('on'); }],
         [75500, function () { replay('a3'); setCaption('没有消失，只是留在原地。', 'NOTHING IS LOST. IT WAITS WHERE IT HAPPENED', 6); }],
         [83500, function () { clearCaption(); titlecard.classList.add('show'); scene.classList.add('cinema'); }]

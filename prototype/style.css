@@ -348,6 +348,43 @@ html, body {
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
 }
 
+/* ---------- her (evening presence) ---------- */
+
+#her {
+  position: absolute;
+  left: 87.2%;
+  top: 36%;
+  width: 8.5%;
+  height: 46%;
+  opacity: 0;
+  z-index: 4;
+  pointer-events: none;
+  filter: blur(7px);
+  transition: opacity 2.4s ease;
+}
+
+#her.show { opacity: 0.5; }
+
+#her .her-head {
+  position: absolute;
+  left: 34%;
+  top: 0;
+  width: 32%;
+  height: 17%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 238, 214, 0.32), rgba(255, 220, 180, 0.06) 70%, transparent 75%);
+}
+
+#her .her-body {
+  position: absolute;
+  left: 16%;
+  top: 13%;
+  width: 68%;
+  height: 87%;
+  border-radius: 46% 46% 26% 26%;
+  background: linear-gradient(180deg, rgba(255, 235, 210, 0.20), rgba(255, 210, 170, 0.05) 60%, transparent 100%);
+}
+
 /* ---------- curtain ---------- */
 
 .curtain {
@@ -480,25 +517,31 @@ html, body {
   position: absolute;
   left: 50%;
   bottom: 8px;
-  width: 92px;
-  height: 146px;
+  width: 100px;
+  height: 158px;
   transform: translateX(-50%) scaleY(0.86);
   transform-origin: 50% 100%;
   border-radius: 48% 48% 24% 24%;
   background:
-    radial-gradient(ellipse at 50% 14%, rgba(255, 255, 255, 0.22), transparent 46%),
-    radial-gradient(ellipse at 50% 62%, color-mix(in srgb, var(--c) 20%, transparent), transparent 70%);
-  filter: blur(10px);
+    radial-gradient(ellipse at 50% 14%, rgba(255, 255, 255, 0.26), transparent 46%),
+    radial-gradient(ellipse at 50% 62%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%);
+  filter: blur(9px);
   opacity: 0;
   pointer-events: none;
+}
+
+#a3 .ghost {
+  width: 124px;
+  height: 196px;
+  filter: blur(7px);
 }
 
 .anchor.replay .ghost { animation: ghost-in 5.2s ease-out forwards; }
 
 @keyframes ghost-in {
   0% { opacity: 0; transform: translateX(-50%) scaleY(0.72) scaleX(0.8); }
-  22% { opacity: 0.72; }
-  70% { opacity: 0.42; }
+  22% { opacity: 0.8; }
+  70% { opacity: 0.45; }
   100% { opacity: 0; transform: translateX(-50%) scaleY(1.03) scaleX(1.06); }
 }
 
