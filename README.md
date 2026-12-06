@@ -3,6 +3,7 @@
 PICO Space Program 2026 · 空间应用创作（PICO Spatial）提交仓库。
 
 - 可安装应用：`pico-spatial/`（Kotlin / PICO Spatial SDK 6.3.4 / minSdk 35）
+- 预构建 APK：`apk/room-that-remembers-debug.apk`（34,727,548 B）
 - 浏览器概念原型：`prototype/`（HTML/CSS/JS）
 - 90 秒概念片：`media/room-that-remembers-90s.mp4`
 - 演示页：`site/index.html`（视频 + 原型 + 设计说明）
@@ -29,6 +30,8 @@ JDK 21 / Android SDK 35 / Gradle 8.13 / PICO Spatial SDK 6.3.4。
 ```
 
 APK 输出：`pico-spatial/app/build/outputs/apk/debug/app-debug.apk`（本机验证 34,727,548 B）。
+
+预构建 APK：`apk/room-that-remembers-debug.apk`；校验：`apk/SHA256SUMS.txt`。
 
 ## 验证范围
 
