@@ -1,69 +1,41 @@
 # 会记住你的房间 · The Room That Remembers You
 
-> PICO Space Program 2026 · 最佳创意创作者（跨赛道）
-> 浏览器空间原型 + 90 秒概念片 + 设计说明
+PICO Space Program 2026 · 空间应用创作（PICO Spatial）提交仓库。
 
-**90 秒片**：media/room-that-remembers-90s.mp4
-**设计说明**：DESIGN.md
-**交互原型**：prototype/index.html（加 ?auto=1 看 90 秒时间线）
-**GitHub**：https://github.com/rytjy/room-that-remembers
+- 可安装应用：`pico-spatial/`（Kotlin / PICO Spatial SDK 6.3.4 / minSdk 35）
+- 浏览器概念原型：`prototype/`（HTML/CSS/JS）
+- 90 秒概念片：`media/room-that-remembers-90s.mp4`
+- 演示页：`site/index.html`（视频 + 原型 + 设计说明）
+- 提交单：`SUBMIT_FINAL.md` · 清单：`SUBMISSION.md` · 设计：`DESIGN.md`
 
 ## 一句话
 
-你的房间记得你：看一眼、捏一下，把一段记忆钉在真实的位置；再回来，房间在原地把它放给你看。
+把一段记忆钉在房间的真实位置；再回来，房间在原地把它放给你看。
 
-## 90 秒
+## 应用
 
-一间房，三个位置，三枚记忆种子：
+- 三个可钉锚点：窗台 / 桌面 / 门边
+- 点击（模拟器用 Space / Enter / A）→ 卡片浮出并回放
+- 10 秒无输入自动演示：三锚点依次点亮 → 窗台回放 → 结尾句
+- 锚点持久化：本地 JSON，重启后恢复
+- 已移除 HAND_TRACKING 运行时申请，避免冷启动权限弹窗
 
-- 窗台：第一次在这里醒来
-- 桌面：决定退出的那晚
-- 门边：她离开的那天
+## 构建
 
-早晨把记忆钉住，傍晚回来，摊开手掌，房间在原地把声音、影子和光路放给你看。片子里每枚种子出现时会打出对应的那句：第一次在这里醒来 / 决定退出的那晚 / 她离开的那天。
+JDK 21 / Android SDK 35 / Gradle 8.13 / PICO Spatial SDK 6.3.4。
 
-## 运行
+```bash
+./gradlew assembleDebug
+```
 
-直接打开 prototype/index.html，或：
+APK 输出：`pico-spatial/app/build/outputs/apk/debug/app-debug.apk`（本机验证 34,727,548 B）。
 
-    cd prototype
-    python3 -m http.server 8080
+## 验证范围
 
-打开 http://localhost:8080/ 是交互模式；打开 http://localhost:8080/?auto=1 是 90 秒自动时间线。
+- 已验证（PICO 模拟器）：渲染（HWUI skiagl）、点击钉住→回放、合成捏合事件、自动演示、无崩溃
+- 未验证：真机 passthrough、真实手部追踪（模拟器不支持）、空间音频
+- 不把模拟器验证说成真机验证。
 
-交互：移动鼠标看房间；点击窗台 / 桌面 / 门边钉住；再点一次或按空格回放。
+## 演示页
 
-## 这是什么
-
-- 可交互的浏览器空间原型（HTML / CSS / JS，无依赖）
-- 90 秒概念片（H.264 / AAC，1080p，25fps）
-- 设计说明、关键帧、可复现的录制与配乐脚本
-
-## 不是什么
-
-这不是 PICO 可安装应用：没有 passthrough、没有真实空间锚点、没有手部追踪。
-
-真机版需要 PICO Unity SDK Spatial（Unity）或 PICO Spatial SDK（Kotlin）。官方允许先用模拟器开发；12/4–12/18 北京 / 上海 / 广州有线下真机测试预约。
-
-## 仓库结构
-
-    DESIGN.md                         设计说明
-    media/room-that-remembers-90s.mp4 90 秒片
-    media/poster.png                  封面
-    prototype/index.html              交互原型 / ?auto=1 时间线
-    prototype/style.css               2.5D 房间与光效
-    prototype/app.js                  时间线、锚点、回放
-    prototype/soundtrack.py           生成 90 秒配乐
-    prototype/record.py               Playwright 录屏
-    prototype/shots/                  关键帧
-
-## 作者
-
-Rytjy（个人，学生）。没有 XR / Unity 经验；用 AI 辅助完成原型与片子。
-
-## License
-
-代码：MIT（见 LICENSE）。
-影片与设计：© 2026 Rytjy，保留署名权。
-
-<!-- project: github.com/rytjy/openclaw-workspace -->
+GitHub Pages：<https://rytjy.github.io/room-that-remembers/site/>

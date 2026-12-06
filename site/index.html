@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会记住你的房间 · The Room That Remembers You</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0d0f12; color:#e8e6e1; font:16px/1.7 system-ui,-apple-system,"Noto Sans SC",sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:48px 20px 80px; }
+  h1 { font-size:30px; font-weight:600; margin:0 0 4px; }
+  .sub { color:#9aa0a6; margin:0 0 28px; }
+  video { width:100%; border-radius:14px; background:#000; }
+  a.btn { display:inline-block; margin:18px 12px 0 0; padding:12px 22px; border:1px solid #3a3f45; border-radius:999px; color:#e8e6e1; text-decoration:none; }
+  a.btn:hover { border-color:#8a8f96; }
+  p { color:#c9c7c2; }
+  .note { margin-top:32px; padding:16px 18px; border-left:3px solid #3a3f45; color:#9aa0a6; font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>会记住你的房间</h1>
+  <p class="sub">The Room That Remembers You · 90 秒概念片</p>
+  <video controls playsinline preload="metadata" src="../media/room-that-remembers-90s.mp4"></video>
+  <a class="btn" href="../prototype/index.html">打开可交互原型</a>
+  <a class="btn" href="../DESIGN.md">设计说明</a>
+  <p style="margin-top:28px">你的房间记得你：看一眼、捏一下，把一段记忆钉在真实的位置；再回来，房间在原地把它放给你看。</p>
+  <div class="note">
+    本作品为概念原型（HTML/CSS/JS）+ 90 秒片。另附 PICO Spatial SDK 的 Kotlin 实现，已在 PICO 模拟器验证渲染、点击与合成捏合事件；真机 passthrough、真实手部追踪与空间音频尚未验证。
+  </div>
+</main>
+</body>
+</html>
