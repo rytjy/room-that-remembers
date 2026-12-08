@@ -1,1 +1,1 @@
-0eded5d751b7427b8b1730fc7c05c5618f65884eeafff2ac3229b72e3de63384  room-that-remembers-debug.apk
+559d18ec7f7df9c0cddc0820e07f930625139309e286f13c0f27ce5eecc22bf7  room-that-remembers-debug.apk
